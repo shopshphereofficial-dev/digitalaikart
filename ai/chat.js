@@ -433,8 +433,8 @@
           title.textContent = o.product_name == null ? 'Purchase' : String(o.product_name);
           var meta = document.createElement('div');
           meta.className = 'o-meta';
-          meta.textContent = what + '\\nPaid ' + money + ' on ' + when
-            + (o.razorpay_payment_id ? '\\nPayment ID: ' + String(o.razorpay_payment_id) : '');
+          meta.textContent = what + ' · Paid ' + money + ' on ' + when
+            + (o.razorpay_payment_id ? ' · Payment ID: ' + String(o.razorpay_payment_id) : '');
           el.appendChild(title);
           el.appendChild(meta);
           var orderUrl = typeof o.url === 'string' ? o.url : '';
