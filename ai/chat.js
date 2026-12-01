@@ -383,9 +383,16 @@
         list.forEach(function (n) {
           var el = document.createElement('div');
           el.className = 'notif' + (n.read ? '' : ' unread');
-          el.innerHTML = '<b>' + n.title + '</b><p>' + n.body + '</p><small>'
-            + new Date(n.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
-            + '</small>';
+          var title = document.createElement('b');
+          title.textContent = n.title == null ? '' : String(n.title);
+          var body = document.createElement('p');
+          body.textContent = n.body == null ? '' : String(n.body);
+          var small = document.createElement('small');
+          var created = new Date(n.created_at);
+          small.textContent = Number.isNaN(created.getTime()) ? '' : created.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+          el.appendChild(title);
+          el.appendChild(body);
+          el.appendChild(small);
           box.appendChild(el);
         });
       });
@@ -422,10 +429,26 @@
             : (o.kind === 'subscription' ? 'Subscription (' + o.interval + ')' : 'Digital product');
           var el = document.createElement('div');
           el.className = 'order';
-          el.innerHTML = '<b>' + o.product_name + '</b>'
-            + '<div class="o-meta">' + what + '<br>Paid ' + money + ' on ' + when
-            + (o.razorpay_payment_id ? '<br>Payment ID: ' + o.razorpay_payment_id : '') + '</div>'
-            + '<a href="' + o.url + '">Open \u2192</a>';
+          var title = document.createElement('b');
+          title.textContent = o.product_name == null ? 'Purchase' : String(o.product_name);
+          var meta = document.createElement('div');
+          meta.className = 'o-meta';
+          meta.textContent = what + '\\nPaid ' + money + ' on ' + when
+            + (o.razorpay_payment_id ? '\\nPayment ID: ' + String(o.razorpay_payment_id) : '');
+          el.appendChild(title);
+          el.appendChild(meta);
+          var orderUrl = typeof o.url === 'string' ? o.url : '';
+          if (orderUrl.charAt(0) === '/' && orderUrl.charAt(1) !== '/' && orderUrl.indexOf('\\\\') === -1) {
+            try {
+              var safeOrderUrl = new URL(orderUrl, location.origin);
+              if (safeOrderUrl.origin === location.origin) {
+                var open = document.createElement('a');
+                open.href = safeOrderUrl.href;
+                open.textContent = 'Open →';
+                el.appendChild(open);
+              }
+            } catch (e) {}
+          }
           box.appendChild(el);
         });
       });
