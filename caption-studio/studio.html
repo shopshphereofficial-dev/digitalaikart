@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b16">
+<title>Caption Studio — Create timed captions | Nest Caption Studio</title>
+<meta name="description" content="Upload a video, choose a caption language and generate word-timed captions with Nest Caption Studio.">
+<link rel="canonical" href="https://digitalkartai.shop/caption-studio/studio.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="studio-workspace.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="workspace-body">
+<header class="site-header"><div class="wrap nav-wrap"><a class="brand" href="./"><span class="brand-mark"><span></span><span></span><span></span></span><span>Nest <b>Caption Studio</b></span></a><nav class="desktop-nav"><a href="./">Overview</a><a href="how-it-works.html">How it works</a><a href="pricing.html">Pricing</a></nav><div class="auth-actions"><span id="account-label" class="account-label">Not signed in</span><button id="sign-in" class="nav-cta" type="button">Continue with Google ↗</button><button id="sign-out" class="nav-cta hidden" type="button">Sign out</button></div></div></header>
+<main class="workspace wrap">
+<section class="workspace-heading"><div class="eyebrow"><span class="pulse"></span> BROWSER CAPTION WORKSPACE</div><h1>Turn your video into <span>timed captions.</span></h1><p>Upload a clip, select its spoken language and generate an editable word-timed transcript.</p></section>
+<div class="workspace-grid">
+<section class="panel setup-panel">
+<div class="panel-head"><span class="step-bubble">01</span><div><h2>Choose your video</h2><p>MP4, MOV or WebM. Your video stays in this browser.</p></div></div>
+<label class="upload-zone" id="drop-zone" for="video-file"><input id="video-file" type="file" accept="video/*"><span class="upload-symbol">↑</span><strong>Choose a video or drop it here</strong><small id="file-meta">Select a video to get started</small></label>
+<video id="video-preview" class="video-preview hidden" controls playsinline></video>
+<div class="field-row"><label for="language">Caption language</label><select id="language"><option value="en-US">English</option><option value="hinglish">Hinglish (Roman script)</option><option value="ur-PK">Urdu</option><option value="hi-IN">Hindi</option></select></div>
+<div class="field-row"><label for="engine">Transcription engine</label><select id="engine"><option value="nest_pro">Nest AI — Vertex AI with fallback</option><option value="nest">Fast — Groq</option></select><small>Requests are processed by the existing secure Nest backend.</small></div>
+<button id="generate" class="button button-primary full-button" type="button" disabled>Generate captions <span>→</span></button>
+<div id="status" class="status-line" role="status" aria-live="polite">Sign in and select a video to begin.</div>
+<div class="privacy-note"><span>◆</span><span>Sign-in is required. Video audio is sent to the Nest transcription service; the original video is not uploaded or stored by this page.</span></div>
+</section>
+<section class="panel result-panel">
+<div class="panel-head"><span class="step-bubble">02</span><div><h2>Review your captions</h2><p>Edit the transcript, then download subtitle files.</p></div></div>
+<div id="empty-result" class="empty-result"><span class="empty-wave">≋</span><strong>Your captions will appear here</strong><small>After generation, you can edit the text and export SRT or VTT subtitles.</small></div>
+<div id="caption-tools" class="caption-tools hidden"><div class="result-meta"><span id="word-count">0 words</span><div><button id="download-srt" class="small-action" type="button">Download SRT</button><button id="download-vtt" class="small-action" type="button">Download VTT</button></div></div><div id="caption-list" class="caption-list"></div></div>
+</section>
+</div>
+<div class="workspace-foot"><a href="./">← Back to Nest Caption Studio</a><span>Caption generation uses your Nest account and available service access.</span></div>
+</main>
+<script src="studio-app.js"></script>
+</body></html>
