@@ -34,11 +34,11 @@ $("download-srt").addEventListener("click",()=>download("srt"));$("download-vtt"
 async function extractAudio(){
  const video=$("video-preview");if(!video.duration||!Number.isFinite(video.duration))await new Promise((resolve,reject)=>{video.addEventListener("loadedmetadata",resolve,{once:true});video.addEventListener("error",()=>reject(new Error("The selected video could not be decoded.")),{once:true});});
  if(!window.MediaRecorder||!window.AudioContext)throw new Error("This browser does not support in-browser audio extraction. Try the latest Chrome browser.");
- const ctx=new AudioContext(),source=ctx.createMediaElementSource(video),dest=ctx.createMediaStreamDestination();source.connect(dest);source.connect(ctx.destination);await ctx.resume();
+ const ctx=new AudioContext(),source=ctx.createMediaElementSource(video),dest=ctx.createMediaStreamDestination();source.connect(dest);await ctx.resume();
  const mime=["audio/webm;codecs=opus","audio/webm","audio/mp4"].find(t=>MediaRecorder.isTypeSupported(t));if(!mime)throw new Error("This browser cannot record a supported audio format.");
  const recorder=new MediaRecorder(dest.stream,{mimeType:mime,audioBitsPerSecond:96000}),chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
  const stopped=new Promise((resolve,reject)=>{recorder.onstop=()=>resolve(new Blob(chunks,{type:mime}));recorder.onerror=()=>reject(new Error("Audio extraction failed."));});
- video.pause();video.currentTime=0;recorder.start(1000);video.muted=true;await video.play();
+ video.pause();video.currentTime=0;recorder.start(1000);video.muted=false;await video.play();
  setStatus("Extracting audio from video… 0%");const tick=()=>{if(isBusy)setStatus("Extracting audio from video… "+Math.min(99,Math.round(video.currentTime/video.duration*100))+"%");};const timer=setInterval(tick,1000);
  await new Promise((resolve,reject)=>{video.onended=resolve;video.onerror=()=>reject(new Error("Video playback failed during audio extraction."));});
  clearInterval(timer);recorder.stop();const blob=await stopped;video.pause();video.muted=false;video.currentTime=0;source.disconnect();dest.disconnect();await ctx.close();if(blob.size<1000)throw new Error("No usable audio track was found in this video.");return new File([blob],"caption-audio.webm",{type:mime.split(";")[0]});
