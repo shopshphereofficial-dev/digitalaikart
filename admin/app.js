@@ -4,8 +4,12 @@
   var API = 'https://api.github.com/repos/shopshphereofficial-dev/digitalaikart';
   var SITE = 'https://digitalkartai.shop';
   var LS_TOK = 'dskA_token', LS_PIN = 'dskA_pin', SS_OK = 'dskA_unlocked';
-  var TOKEN = localStorage.getItem(LS_TOK) || '';
-  function setTok(t) { TOKEN = t; localStorage.setItem(LS_TOK, t); }
+  /* Keep the GitHub token only for this browser tab. Migrate any older
+     persistent copy once, then remove it from localStorage immediately. */
+  var TOKEN = sessionStorage.getItem(LS_TOK) || localStorage.getItem(LS_TOK) || '';
+  if (TOKEN) sessionStorage.setItem(LS_TOK, TOKEN);
+  localStorage.removeItem(LS_TOK);
+  function setTok(t) { TOKEN = t; sessionStorage.setItem(LS_TOK, t); }
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---- helpers ---- */
@@ -106,7 +110,7 @@
 
   function wipe() {
     if (!confirm('Pakka? Token + PIN sab delete ho jayega. (Site pe koi asar nahi)')) return;
-    localStorage.removeItem(LS_TOK); localStorage.removeItem(LS_PIN); sessionStorage.removeItem(SS_OK); location.reload();
+    sessionStorage.removeItem(LS_TOK); localStorage.removeItem(LS_TOK); localStorage.removeItem(LS_PIN); sessionStorage.removeItem(SS_OK); location.reload();
   }
   $('btn-wipe').addEventListener('click', wipe);
   $('btn-logout-full').addEventListener('click', wipe);
