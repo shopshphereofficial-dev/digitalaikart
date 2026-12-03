@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#24123f">
+<title>UtilityNest — Internal Business Certificate</title>
+<style>
+:root{--plum:#24123f;--plum2:#3b1c5c;--gold:#c99b35;--gold2:#f1d88a;--ink:#241b2e;--muted:#6d6474;--paper:#fffdf8;--line:#eadfca}
+*{box-sizing:border-box}html{background:#f3eff7}body{margin:0;padding:28px 14px 48px;background:radial-gradient(circle at 10% 8%,#f8eaf4,transparent 30%),radial-gradient(circle at 90% 90%,#efe6ff,transparent 28%),#f3eff7;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.actions{max-width:900px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:10px;font:600 13px system-ui}.actions button{border:0;border-radius:999px;padding:10px 16px;background:var(--plum);color:#fff;cursor:pointer}
+.sheet{width:min(100%,794px);min-height:1123px;margin:auto;padding:25px;background:linear-gradient(145deg,#fffefa,#fffaf0 55%,#fffdf9);border:2px solid var(--gold);border-radius:28px;box-shadow:0 22px 70px #24123f24;position:relative;overflow:hidden}
+.sheet:before{content:"";position:absolute;inset:9px;border:1px solid #d7b45d;border-radius:22px;pointer-events:none}
+.corner{position:absolute;width:110px;height:110px;border:2px solid #e8d29b;opacity:.5;border-radius:50%}.c1{top:-60px;left:-55px}.c2{right:-55px;bottom:-60px}
+.header{position:relative;text-align:center;padding:17px 10px 12px}.brand{display:inline-flex;align-items:center;gap:13px;padding:10px 28px;background:linear-gradient(120deg,#24123f,#452365);border:2px solid var(--gold);border-radius:18px;color:white;box-shadow:0 8px 20px #24123f25}
+.logo{width:47px;height:47px;border-radius:13px;background:linear-gradient(145deg,#f8df8b,#b8831f);color:#28153f;display:grid;place-items:center;font:900 28px system-ui;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.brandname{font-size:clamp(25px,5vw,38px);font-weight:bold;letter-spacing:-1px}.brandname span{color:#f1d88a}
+.tagline{font:600 10px system-ui;letter-spacing:2px;color:#f7e8bf;margin-top:3px}
+h1{margin:20px 0 2px;text-transform:uppercase;color:var(--plum);font-size:clamp(29px,5.5vw,44px);line-height:1.05;letter-spacing:1px}
+.kicker{font-size:clamp(17px,3vw,23px);letter-spacing:7px;color:#b78625;font-weight:bold}
+.ribbon{display:inline-block;margin:13px auto 9px;padding:8px 25px;background:linear-gradient(90deg,#2c1748,#563071,#2c1748);color:#fff;border:1px solid var(--gold);border-radius:999px;font:600 11px system-ui;letter-spacing:1.5px}
+.intro{max-width:620px;margin:8px auto 18px;text-align:center;font-size:14px;line-height:1.6;color:#51465a}
+.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:15px;position:relative}
+.panel{background:linear-gradient(145deg,#fff,#fffaf2);border:1px solid #e6d5ad;border-radius:19px;padding:15px;box-shadow:0 5px 16px #3a21500a}
+.panel h2{margin:0 0 12px;color:var(--plum);font-size:17px;display:flex;align-items:center;gap:9px}.panel h2:before{content:"✦";color:#c89a35}
+.identity{display:flex;gap:12px;align-items:center;margin-bottom:10px}.mini-logo{width:62px;height:62px;flex:none;border-radius:17px;background:linear-gradient(145deg,#281441,#563176);border:2px solid #d4aa4c;color:#f4d77e;display:grid;place-items:center;font:900 34px system-ui}
+.label{font:600 10px system-ui;letter-spacing:1px;text-transform:uppercase;color:#897d8d}.value{font-weight:bold;font-size:17px;color:#21162e;line-height:1.35}.sub{font:12px system-ui;color:var(--muted)}
+.records{display:grid;gap:9px}.record{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid #eee4d2;border-radius:13px;background:#fffefa}.ico{width:31px;height:31px;flex:none;border-radius:10px;background:#f5ebd4;color:#835d19;display:grid;place-items:center;font:700 14px system-ui}.record .value{font:700 13px system-ui;overflow-wrap:anywhere}
+.activity{display:grid;gap:0}.activity div{padding:9px 4px;border-bottom:1px solid #eee5d6;font:600 13px system-ui}.activity div:last-child{border:0}
+.qrpanel{text-align:center;padding:13px}.qrframe{display:inline-block;padding:11px;border:2px solid #d7b65f;border-radius:23px;background:#fff;box-shadow:0 7px 20px #24123f12;position:relative}.qrframe img{display:block;width:min(100%,230px);height:auto;border-radius:4px}.qrlabel{margin:9px auto 0;display:inline-block;padding:7px 18px;border-radius:999px;background:var(--plum);color:white;font:700 11px system-ui;letter-spacing:.4px}.qrnote{font:11px system-ui;color:var(--muted);margin-top:7px}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin-top:17px;padding:15px 8px 8px;border-top:1px solid #e5d4ad}.seal{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#fff6d9 0 42%,#d5aa4b 43% 47%,#2c1748 49% 100%);border:3px double #d6ae52;color:#fff4ca;font:700 10px system-ui;letter-spacing:1px}.seal b{font-size:23px;color:#f6d878;display:block}.sign{font:italic 25px cursive;color:#352044;border-bottom:2px solid #c89a35;display:inline-block;padding:0 0 3px}.small{font:11px system-ui;color:var(--muted)}
+.notice{text-align:center;font:10px system-ui;color:#786d7b;margin:9px auto 0;max-width:650px}
+@media(max-width:640px){body{padding:10px 7px 25px}.sheet{padding:17px 13px;border-radius:20px;min-height:0}.sheet:before{inset:5px;border-radius:15px}.grid{grid-template-columns:1fr}.extras{grid-template-columns:1fr}.foot{grid-template-columns:1fr auto;}.foot .seal{grid-column:1/-1;grid-row:1;margin:auto}.brand{padding:8px 17px}.intro{font-size:12px}}
+@media print{@page{size:A4 portrait;margin:0}html,body{width:210mm;height:297mm;background:#fff;padding:0}.actions{display:none}.sheet{width:210mm;height:297mm;min-height:297mm;margin:0;padding:7mm;border:1.2mm solid var(--gold);border-radius:0;box-shadow:none;overflow:hidden}.sheet:before{inset:2.5mm;border-radius:0}.header{padding:4mm 3mm 2mm}.brand{padding:2mm 7mm}.logo{width:12mm;height:12mm;font-size:7mm}.brandname{font-size:9mm}.tagline{font-size:2.3mm}.header h1{font-size:10mm;margin-top:5mm}.kicker{font-size:5mm}.ribbon{margin:3mm auto 2mm;padding:2mm 6mm;font-size:2.7mm}.intro{font-size:3.1mm;margin:2mm auto 4mm}.grid{gap:3mm}.panel{padding:3mm;border-radius:4mm}.panel h2{font-size:4mm;margin-bottom:2mm}.identity{margin-bottom:2mm}.mini-logo{width:15mm;height:15mm;font-size:9mm}.label{font-size:2.3mm}.value{font-size:4mm}.sub{font-size:2.8mm}.records{gap:1.5mm}.record{padding:2mm;gap:2mm;border-radius:3mm}.ico{width:7mm;height:7mm;font-size:3mm}.record .value{font-size:3mm}.activity div{padding:2.2mm 1mm;font-size:3mm}.qrframe{padding:2mm;border-radius:4mm}.qrframe img{width:48mm;height:48mm}.qrlabel{font-size:2.7mm;padding:1.5mm 4mm}.qrnote{font-size:2.5mm}.extras{gap:3mm;margin-top:3mm}.foot{margin-top:3mm;padding:3mm 2mm 1mm;gap:3mm}.seal{width:22mm;height:22mm;font-size:2.3mm}.seal b{font-size:5mm}.sign{font-size:6mm}.small{font-size:2.5mm}.notice{font-size:2.2mm;margin-top:2mm}}
+</style>
+</head>
+<body>
+<div class="actions"><button onclick="window.print()">Print / Save as PDF</button></div>
+<main class="sheet">
+<div class="corner c1"></div><div class="corner c2"></div>
+<header class="header">
+<div class="brand"><div class="logo">UN</div><div><div class="brandname">Utility<span>Nest</span><sup style="font-size:10px">®</sup></div><div class="tagline">DIGITAL PRODUCTS&nbsp; | &nbsp;MOBILE APPS&nbsp; | &nbsp;SOFTWARE SOLUTIONS</div></div></div>
+<h1>Internal Business</h1><div class="kicker">CERTIFICATE</div>
+<div class="ribbon">BUSINESS PROFILE &nbsp;•&nbsp; REGISTRATION RECORD</div>
+<p class="intro">A business identity record for UtilityNest, presenting its public business profile, registration identifiers and operating activities.</p>
+</header>
+<section class="grid">
+<div>
+<div class="panel">
+<h2>Business Identity</h2>
+<div class="identity"><div class="mini-logo">UN</div><div><div class="label">Business Name</div><div class="value" style="font-size:23px">UtilityNest®</div><div class="sub">Sole Proprietorship Business</div></div></div>
+<div class="records">
+<div class="record"><div class="ico">◎</div><div><div class="label">D‑U‑N‑S® Number</div><div class="value">310161756</div></div></div>
+<div class="record"><div class="ico">GST</div><div><div class="label">GSTIN</div><div class="value">01BWOPL2798F1ZB</div></div></div>
+<div class="record"><div class="ico">✿</div><div><div class="label">UDYAM Number</div><div class="value">UDYAM-JK-04-0045970</div></div></div>
+<div class="record"><div class="ico">2025</div><div><div class="label">Established</div><div class="value">2025</div></div></div>
+<div class="record"><div class="ico">⌖</div><div><div class="label">Operating Region</div><div class="value">Jammu &amp; Kashmir, India</div></div></div>
+<div class="record"><div class="ico">♙</div><div><div class="label">Proprietor</div><div class="value">Faisal Fayaz Lone</div></div></div>
+</div>
+</div>
+<div class="panel" style="margin-top:12px"><h2>Business Purpose</h2><div class="value" style="font-size:14px">App publishing and management through Google Play Console, alongside digital products, software solutions and online utilities.</div></div>
+</div>
+<div>
+<div class="panel"><h2>Business Activities</h2><div class="activity"><div>▣ &nbsp; Mobile App Development</div><div>⌘ &nbsp; Software Solutions</div><div>◇ &nbsp; Digital Products</div><div>▱ &nbsp; Online Tools &amp; Utilities</div><div>▶ &nbsp; App Publishing</div></div></div>
+<div class="panel qrpanel" style="margin-top:12px">
+<h2 style="justify-content:center">Scan to View Certificate</h2>
+<div class="qrframe"><img alt="QR code linking to this full UtilityNest certificate webpage" src="data:image/png;base64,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"></div>
+<div class="qrlabel">✦ &nbsp; OPEN FULL CERTIFICATE &nbsp; ✦</div>
+<p class="qrnote">Scan with your phone camera to open this complete certificate online.</p>
+</div>
+<div class="panel" style="margin-top:12px"><h2>Brand &amp; Business Record</h2><div class="value" style="font-size:13px">Digitalaikart is a digital-products brand operated by UtilityNest.</div><p class="small" style="margin-top:6px">Public business information only. No banking or personal tax identifiers are displayed.</p></div>
+</div>
+</section>
+<section class="extras">
+<div class="panel"><h2>Proprietor &amp; Ownership</h2><div class="value">Faisal Fayaz Lone</div><div class="sub">Proprietor · UtilityNest</div></div>
+<div class="panel"><h2>Record Purpose</h2><div class="value">Business identity &amp; profile reference</div><div class="sub">Internal business record · Issued 03 December 2026</div></div>
+</section>
+<footer class="foot">
+<div><div class="label">Issued by</div><div class="value">UtilityNest</div><div class="sign">Faisal Fayaz Lone</div><div class="small">Proprietor</div></div>
+<div class="seal">UTILITYNEST<b>UN</b>BUSINESS PROFILE</div>
+<div style="text-align:right"><div class="label">Official Website</div><div class="value" style="font-size:13px">digitalkartai.shop</div><div class="small">Certificate reference page</div></div>
+</footer>
+<p class="notice">This is a privately prepared business profile document, not a government-issued certificate or a substitute for registration records.</p>
+</main>
+</body>
+</html>
